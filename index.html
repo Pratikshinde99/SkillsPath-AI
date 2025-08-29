@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillPath AI - Professional Career & Skills Advisor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h3>Analyzing Your Resume...</h3>
+            <p>Using advanced AI to extract your skills</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <div class="logo-text">
+                        <h1>SkillPath AI</h1>
+                        <span class="logo-tagline">Professional Career Advisor</span>
+                    </div>
+                </div>
+                <nav class="nav">
+                    <div class="nav-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Focused on Indian Job Market</span>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Progress Indicator -->
+    <div class="progress-container">
+        <div class="container">
+            <div class="progress-steps">
+                <div class="step active" data-step="1">
+                    <div class="step-indicator">
+                        <div class="step-number">1</div>
+                        <div class="step-line"></div>
+                    </div>
+                    <div class="step-info">
+                        <span class="step-title">Upload Resume</span>
+                        <span class="step-desc">AI Skills Analysis</span>
+                    </div>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-indicator">
+                        <div class="step-number">2</div>
+                        <div class="step-line"></div>
+                    </div>
+                    <div class="step-info">
+                        <span class="step-title">Select Role</span>
+                        <span class="step-desc">Indian Market Focus</span>
+                    </div>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-indicator">
+                        <div class="step-number">3</div>
+                        <div class="step-line"></div>
+                    </div>
+                    <div class="step-info">
+                        <span class="step-title">Learning Plan</span>
+                        <span class="step-desc">Download Reports</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="main">
+        <!-- Landing/Upload Page -->
+        <div id="upload-page" class="page active">
+            <div class="container">
+                <div class="hero">
+                    <div class="hero-badge">
+                        <i class="fas fa-star"></i>
+                        <span>AI-Powered Career Intelligence</span>
+                    </div>
+                    <h2>Transform Your Career with Professional Guidance</h2>
+                    <p class="hero-subtitle">Advanced resume analysis and personalized learning roadmaps tailored for the Indian tech market</p>
+                    
+                    <div class="upload-section">
+                        <div class="upload-area" id="upload-area">
+                            <div class="upload-content">
+                                <div class="upload-icon-container">
+                                    <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                                    <div class="upload-pulse"></div>
+                                </div>
+                                <h3>Upload Your Resume</h3>
+                                <p>Drag & drop your PDF/DOC file or paste text content</p>
+                                <div class="upload-options">
+                                    <input type="file" id="file-input" accept=".pdf,.doc,.docx,.txt" hidden>
+                                    <button type="button" class="btn btn--primary" onclick="document.getElementById('file-input').click()">
+                                        <i class="fas fa-file-upload"></i> Choose File
+                                    </button>
+                                    <button type="button" class="btn btn--outline" onclick="showTextInput()">
+                                        <i class="fas fa-paste"></i> Paste Text
+                                    </button>
+                                    <button type="button" class="btn btn--outline demo-btn" onclick="startDemo()">
+                                        <i class="fas fa-play"></i> Try Demo
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Text Input Modal -->
+                        <div id="text-input-modal" class="modal hidden">
+                            <div class="modal-backdrop" onclick="hideTextInput()"></div>
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h3>Paste Your Resume Content</h3>
+                                    <button class="modal-close" onclick="hideTextInput()">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <textarea id="resume-text" placeholder="Paste your complete resume content here..." rows="15"></textarea>
+                                    <div class="modal-actions">
+                                        <button class="btn btn--primary" onclick="processTextInput()">
+                                            <i class="fas fa-magic"></i> Analyze Text
+                                        </button>
+                                        <button class="btn btn--outline" onclick="hideTextInput()">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="features">
+                            <div class="feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <h4>AI Skills Extraction</h4>
+                                <p>Advanced NLP algorithms identify technical & soft skills with confidence scores</p>
+                                <div class="feature-stats">
+                                    <span>95%+ Accuracy</span>
+                                </div>
+                            </div>
+                            <div class="feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <h4>Indian Market Analysis</h4>
+                                <p>Salary insights in INR for major cities like Bangalore, Mumbai, Delhi</p>
+                                <div class="feature-stats">
+                                    <span>₹6-80 LPA Range</span>
+                                </div>
+                            </div>
+                            <div class="feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-rocket"></i>
+                                </div>
+                                <h4>Personalized Roadmap</h4>
+                                <p>Custom 2-week learning plans with downloadable progress reports</p>
+                                <div class="feature-stats">
+                                    <span>3 Export Formats</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skills Results Page -->
+        <div id="skills-page" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <button class="btn btn--outline back-btn" onclick="goToPage('upload')">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <div class="page-title">
+                        <h2>Your Skills Analysis</h2>
+                        <p>AI-powered extraction with confidence levels</p>
+                    </div>
+                </div>
+
+                <div class="skills-summary">
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <h3><i class="fas fa-user-tie"></i> Professional Summary</h3>
+                            <div class="summary-stats">
+                                <span id="skills-count">0 skills detected</span>
+                            </div>
+                        </div>
+                        <div class="summary-content">
+                            <p id="professional-summary">Analyzing your professional background...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skills-container">
+                    <div class="skills-section">
+                        <div class="skills-header">
+                            <h3><i class="fas fa-code"></i> Technical Skills</h3>
+                            <div class="skills-filter">
+                                <button class="filter-btn active" data-filter="all">All</button>
+                                <button class="filter-btn" data-filter="frontend">Frontend</button>
+                                <button class="filter-btn" data-filter="backend">Backend</button>
+                                <button class="filter-btn" data-filter="database">Database</button>
+                                <button class="filter-btn" data-filter="cloud">Cloud</button>
+                            </div>
+                        </div>
+                        <div class="skills-grid" id="technical-skills"></div>
+                    </div>
+
+                    <div class="skills-section">
+                        <div class="skills-header">
+                            <h3><i class="fas fa-users"></i> Soft Skills</h3>
+                            <div class="confidence-legend">
+                                <span class="legend-item">
+                                    <div class="confidence-bar high"></div>
+                                    <span>High</span>
+                                </span>
+                                <span class="legend-item">
+                                    <div class="confidence-bar medium"></div>
+                                    <span>Medium</span>
+                                </span>
+                                <span class="legend-item">
+                                    <div class="confidence-bar low"></div>
+                                    <span>Low</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="skills-grid" id="soft-skills"></div>
+                    </div>
+                </div>
+
+                <div class="page-actions">
+                    <button class="btn btn--primary" onclick="goToPage('analysis')">
+                        Continue to Role Selection <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Role Selection & Gap Analysis Page -->
+        <div id="analysis-page" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <button class="btn btn--outline back-btn" onclick="goToPage('skills')">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <div class="page-title">
+                        <h2>Select Your Target Role</h2>
+                        <p>Explore opportunities in the Indian tech market</p>
+                    </div>
+                </div>
+
+                <div class="role-selection">
+                    <div class="selection-filters">
+                        <div class="filter-group">
+                            <label>Experience Level:</label>
+                            <select id="experience-filter" onchange="updateSalaryRanges()">
+                                <option value="fresher">Fresher (0-2 years)</option>
+                                <option value="experienced" selected>Experienced (2-8 years)</option>
+                                <option value="senior">Senior (8+ years)</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Preferred Location:</label>
+                            <select id="location-filter" onchange="updateSalaryRanges()">
+                                <option value="bangalore" selected>Bangalore</option>
+                                <option value="mumbai">Mumbai</option>
+                                <option value="delhi">Delhi NCR</option>
+                                <option value="hyderabad">Hyderabad</option>
+                                <option value="pune">Pune</option>
+                                <option value="chennai">Chennai</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="roles-grid" id="roles-grid"></div>
+                </div>
+
+                <div class="gap-analysis hidden" id="gap-analysis">
+                    <div class="analysis-header">
+                        <h3>Skills Analysis for <span id="selected-role-name"></span></h3>
+                        <div class="analysis-stats">
+                            <div class="stat">
+                                <span class="stat-value" id="match-percentage">0%</span>
+                                <span class="stat-label">Skills Match</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value" id="gaps-count">0</span>
+                                <span class="stat-label">Skills to Learn</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="analysis-grid">
+                        <div class="skills-column current-skills">
+                            <h4><i class="fas fa-check-circle"></i> Your Current Skills</h4>
+                            <div class="skills-list" id="current-skills-list"></div>
+                        </div>
+                        <div class="skills-column required-skills">
+                            <h4><i class="fas fa-star"></i> Role Requirements</h4>
+                            <div class="skills-tabs">
+                                <button class="tab-btn active" data-tab="required">Required</button>
+                                <button class="tab-btn" data-tab="preferred">Preferred</button>
+                            </div>
+                            <div class="tab-content">
+                                <div class="tab-pane active" id="required-skills-tab">
+                                    <div class="skills-list" id="required-skills-list"></div>
+                                </div>
+                                <div class="tab-pane" id="preferred-skills-tab">
+                                    <div class="skills-list" id="preferred-skills-list"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="gaps-section">
+                        <h4><i class="fas fa-target"></i> Priority Skills to Learn</h4>
+                        <div class="gaps-priority">
+                            <div class="priority-group high-priority">
+                                <h5>High Priority</h5>
+                                <div class="skills-list" id="high-priority-gaps"></div>
+                            </div>
+                            <div class="priority-group medium-priority">
+                                <h5>Medium Priority</h5>
+                                <div class="skills-list" id="medium-priority-gaps"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="page-actions">
+                        <button class="btn btn--primary" onclick="generateRoadmap()">
+                            Generate Learning Roadmap <i class="fas fa-magic"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learning Roadmap Page -->
+        <div id="roadmap-page" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <button class="btn btn--outline back-btn" onclick="goToPage('analysis')">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <div class="page-title">
+                        <h2>Your Personalized Learning Roadmap</h2>
+                        <p>Custom 2-week plan with Indian resources</p>
+                    </div>
+                </div>
+
+                <div class="roadmap-summary">
+                    <div class="summary-cards">
+                        <div class="summary-card-small">
+                            <div class="card-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div class="card-content">
+                                <span class="card-value">14 Days</span>
+                                <span class="card-label">Learning Duration</span>
+                            </div>
+                        </div>
+                        <div class="summary-card-small">
+                            <div class="card-icon">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <div class="card-content">
+                                <span class="card-value" id="total-resources">0</span>
+                                <span class="card-label">Learning Resources</span>
+                            </div>
+                        </div>
+                        <div class="summary-card-small">
+                            <div class="card-icon">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <div class="card-content">
+                                <span class="card-value">2</span>
+                                <span class="card-label">Practice Projects</span>
+                            </div>
+                        </div>
+                        <div class="summary-card-small">
+                            <div class="card-icon">
+                                <i class="fas fa-rupee-sign"></i>
+                            </div>
+                            <div class="card-content">
+                                <span class="card-value" id="expected-salary">₹0 LPA</span>
+                                <span class="card-label">Expected Salary</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="roadmap-timeline" id="roadmap-timeline"></div>
+
+                <div class="interview-prep" id="interview-prep">
+                    <h3><i class="fas fa-comments"></i> Interview Preparation</h3>
+                    <p>Practice these common questions for your target role in Indian companies:</p>
+                    <div class="questions-grid" id="questions-list"></div>
+                </div>
+
+                <div class="export-section">
+                    <h3><i class="fas fa-download"></i> Download Your Reports</h3>
+                    <p>Export your complete analysis and learning plan in multiple formats:</p>
+                    <div class="export-options">
+                        <button class="btn btn--primary export-btn" onclick="downloadCSV()" id="csv-btn">
+                            <i class="fas fa-file-csv"></i>
+                            <div class="btn-content">
+                                <span>CSV Report</span>
+                                <small>Skills analysis & roadmap data</small>
+                            </div>
+                        </button>
+                        <button class="btn btn--primary export-btn" onclick="downloadPDF()" id="pdf-btn">
+                            <i class="fas fa-file-pdf"></i>
+                            <div class="btn-content">
+                                <span>PDF Report</span>
+                                <small>Complete professional report</small>
+                            </div>
+                        </button>
+                        <button class="btn btn--primary export-btn" onclick="downloadText()" id="txt-btn">
+                            <i class="fas fa-file-alt"></i>
+                            <div class="btn-content">
+                                <span>Text Summary</span>
+                                <small>Learning plan summary</small>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="page-actions">
+                    <button class="btn btn--outline" onclick="resetApp()">
+                        <i class="fas fa-refresh"></i> Analyze Another Resume
+                    </button>
+                    <button class="btn btn--primary" onclick="shareRoadmap()">
+                        <i class="fas fa-share-alt"></i> Share Roadmap
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="logo">
+                        <i class="fas fa-brain"></i>
+                        <span>SkillPath AI</span>
+                    </div>
+                    <p>Professional career guidance powered by advanced AI technology</p>
+                </div>
+                <div class="footer-stats">
+                    <div class="stat">
+                        <span class="stat-number">10,000+</span>
+                        <span class="stat-label">Skills Analyzed</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">95%</span>
+                        <span class="stat-label">Accuracy Rate</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Job Roles Covered</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
